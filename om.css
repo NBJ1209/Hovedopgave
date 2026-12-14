@@ -1,0 +1,541 @@
+/* OM-SIDE - Videreudvikling af den oprindelige hjemmeside */
+
+/* Fælles farver og mål til Om-siden */
+body[data-page="about"] {
+  --about-header-height: 89px;
+  --about-dark: #000;
+  --about-paper: #f6f4f1;
+  --about-accent: #6875b8;
+  --about-text-accent: #4e5b99;
+  background: var(--about-paper);
+}
+
+.ag-about-main {
+  overflow: clip;
+}
+
+body[data-page="about"] .hero-pic {
+  height: 170px;
+  margin-top: var(--about-header-height);
+}
+
+body[data-page="about"] .hero-text-box {
+  align-items: center;
+}
+
+body[data-page="about"] .hero-text-box h1 {
+  font-size: 46px;
+  line-height: 1.15;
+}
+
+/* Mød Nicolai - tekst og portræt */
+.ag-about-intro {
+  background: var(--about-dark);
+  padding: 24px 0 24px max(5%,calc((100% - 1152px)/2));
+}
+
+.ag-intro-layout {
+  display: grid;
+  grid-template-columns: minmax(0,582px) minmax(0,1fr);
+  align-items: center;
+  gap: 36px;
+}
+
+.ag-intro-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.ag-intro-copy h2 {
+  font-size: 36px;
+  line-height: 1.17;
+  color: #fff;
+}
+
+.ag-intro-copy p {
+  font-size: 17px;
+  line-height: 1.51;
+  color: #e8e8e8;
+  letter-spacing: 0;
+}
+
+.ag-intro-portrait {
+  height: 470px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px 0 0 8px;
+  background: #000;
+}
+
+.ag-intro-portrait img {
+  position: absolute;
+  height: 140.25%;
+  width: auto;
+  max-width: none;
+  right: clamp(38px,5.5vw,88px);
+  top: -10.67%;
+  mask-image: linear-gradient(to right,#000 0%,#000 92%,transparent 100%);
+}
+
+/* Blød overgang fra sort til lys baggrund */
+.ag-about-fade {
+  height: 110px;
+  background: linear-gradient(to bottom,#000 0%,#050505 10%,#1d1d1c 25%,#575654 42%,#9f9e9c 60%,#d9d7d4 80%,var(--about-paper) 100%);
+}
+
+/* Indhold og sektioner */
+.ag-about-content {
+  width: min(1152px,80%);
+  margin: 16px auto 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.ag-about-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.ag-about-title {
+  font-family: 'Safira March Personal Use Only',Georgia,serif;
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.35;
+  color: var(--about-accent);
+  margin: 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #d5d2ce;
+}
+
+/* Tidslinjen og dens illustration */
+.ag-timeline {
+  position: relative;
+  min-width: 0;
+}
+
+.ag-timeline-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.ag-timeline-track,.ag-timeline-progress {
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+  stroke: var(--about-accent);
+}
+
+.ag-timeline-track {
+  opacity: .18;
+}
+
+.ag-timeline-progress {
+  opacity: 1;
+}
+
+.ag-timeline-dots circle {
+  stroke: white;
+  stroke-width: 3;
+  fill: var(--about-accent);
+}
+
+/* Historien - skiftevis billede og tekst */
+.ag-story-chapters {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+}
+
+.ag-story-chapter {
+  display: grid;
+  grid-template-columns: minmax(0,450fr) minmax(0,450fr);
+  gap: 18.47826087%;
+  align-items: center;
+  min-height: 270px;
+}
+
+.ag-story-chapter:nth-child(even) .ag-about-photo {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.ag-story-chapter:nth-child(even) .ag-story-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ag-story-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.ag-story-period {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--about-text-accent);
+  letter-spacing: 0;
+}
+
+.ag-story-copy h3 {
+  font-size: 30px;
+  line-height: 1.35;
+  color: #1e1e1e;
+  margin: 0;
+  font-weight: 700;
+}
+
+.ag-story-copy p:not(.ag-story-period),.ag-craft-layout p {
+  font-size: 18px;
+  line-height: 1.35;
+  color: #555;
+  letter-spacing: 0;
+}
+
+/* Billeder og pladsholdere */
+.ag-about-photo {
+  position: relative;
+  aspect-ratio: 450/270;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e1e2e7;
+  min-width: 0;
+}
+
+.ag-about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.ag-about-photo img:not([src]) {
+  visibility: hidden;
+}
+
+.ag-photo-baum-guitars img {
+  object-position: center 20%;
+}
+
+.ag-photo-haandvaerk-i-dag img {
+  object-position: center 15%;
+}
+
+.ag-image-placeholder {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #555;
+  font-size: 14px;
+}
+
+.ag-about-photo.ag-image-missing img {
+  visibility: hidden;
+}
+
+.ag-about-photo.ag-image-missing .ag-image-placeholder {
+  display: flex;
+}
+
+/* Video fra DMJX */
+.ag-reportage-intro {
+  font-size: 17px;
+  color: #555;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.ag-reportage-player {
+  position: relative;
+  width: min(920px,100%);
+  aspect-ratio: 16/9;
+  align-self: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #333;
+}
+
+.ag-reportage-player video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+}
+
+.ag-reportage-play {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  min-height: 60px;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ag-reportage-play[hidden] {
+  display: none;
+}
+
+.ag-reportage-credit a {
+  color: var(--about-text-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ag-reportage-name {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 0;
+  color: #1e1e1e;
+}
+
+.ag-reportage-credit {
+  font-size: 15px;
+  line-height: 1.35;
+  color: #555;
+  letter-spacing: 0;
+}
+
+/* Afsluttende afsnit */
+.ag-craft-layout {
+  display: grid;
+  grid-template-columns: minmax(0,420px) minmax(0,1fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.ag-craft-layout .ag-about-photo {
+  aspect-ratio: 420/256;
+}
+
+body[data-page="about"] :is(.ag-reportage-player video,.ag-reportage-play,.ag-reportage-credit a,.ham-menu,.off-screen-menu a,.ag-submenu-toggle):focus-visible {
+  outline: 3px solid #8c99d9;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+/* RESPONSIV - Tablet og mindre skærme */
+@media (min-width:769px) and (max-width:1150px) {
+  .ag-about-content {
+    width: 92%;
+  }
+
+  .ag-about-intro {
+    padding-left: 4%;
+  }
+
+  .ag-intro-layout {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 24px;
+  }
+
+  .ag-intro-copy p {
+    font-size: 16px;
+  }
+
+  .ag-intro-portrait {
+    height: 470px;
+  }
+
+  .ag-story-chapter {
+    gap: 14%;
+    min-height: 0;
+  }
+
+  .ag-craft-layout {
+    grid-template-columns: minmax(0,40%) minmax(0,1fr);
+    gap: 24px;
+  }
+}
+
+/* RESPONSIV - Mobil */
+@media (max-width:768px) {
+  body[data-page="about"] .hero-pic {
+    height: 134px;
+  }
+
+  body[data-page="about"] .hero-text-box h1 {
+    font-size: clamp(24px,7.7vw,30px);
+    text-align: center;
+  }
+
+  .ag-about-intro {
+    padding: 0 0 22px;
+  }
+
+  .ag-intro-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .ag-intro-portrait {
+    order: -1;
+    width: 100%;
+    height: 250px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .ag-intro-portrait img {
+    height: 168%;
+    top: 0;
+    right: clamp(18px,5vw,28px);
+  }
+
+  .ag-intro-copy {
+    width: calc(100% - 48px);
+    gap: 15px;
+  }
+
+  .ag-intro-copy h2 {
+    font-size: 25px;
+  }
+
+  .ag-intro-copy p {
+    font-size: 15px;
+  }
+
+  .ag-about-fade {
+    height: 78px;
+  }
+
+  .ag-about-content {
+    width: calc(100% - 32px);
+    margin: 8px auto 32px;
+    gap: 18px;
+  }
+
+  .ag-about-panel {
+    padding: 12px;
+    gap: 16px;
+  }
+
+  .ag-about-title {
+    font-size: 30px;
+    padding-bottom: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .ag-story-chapters {
+    padding-left: 26px;
+    gap: 30px;
+  }
+
+  .ag-story-chapter {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  .ag-story-copy {
+    gap: 9px;
+  }
+
+  .ag-story-period {
+    font-size: 13px;
+  }
+
+  .ag-story-copy h3 {
+    font-size: 22px;
+  }
+
+  .ag-story-copy p:not(.ag-story-period),.ag-craft-layout p {
+    font-size: 15px;
+  }
+
+  .ag-story-chapter .ag-about-photo {
+    aspect-ratio: 308/200;
+  }
+
+  .ag-timeline-track,.ag-timeline-progress {
+    stroke-width: 2;
+  }
+
+  .ag-timeline-dots circle {
+    stroke-width: 2;
+  }
+
+  .ag-reportage-intro {
+    font-size: 15px;
+  }
+
+  .ag-reportage-name {
+    font-size: 16px;
+  }
+
+  .ag-reportage-credit {
+    font-size: 13px;
+  }
+
+  .ag-craft-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .ag-craft-layout .ag-about-photo {
+    aspect-ratio: 334/216;
+  }
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .ag-reportage-play {
+    transition: transform .25s ease;
+  }
+
+  .ag-reportage-play:hover {
+    transform: translate(-50%,-50%) scale(1.06);
+  }
+}
+
+/* Mindre bevægelse, hvis brugeren har valgt det */
+@media (prefers-reduced-motion:reduce) {
+  body[data-page="about"] .off-screen-menu,body[data-page="about"] .ham-menu span {
+    transition: none !important;
+  }
+
+  .ag-timeline-progress {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Alternativ skrifttype, hvis den eksterne font ikke indlæses */
+
+.ag-intro-copy h2,.ag-story-copy h3,.ag-reportage-name {
+  font-family: 'Red Hat Display',Arial,sans-serif;
+}

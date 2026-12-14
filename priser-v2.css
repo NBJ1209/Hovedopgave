@@ -1,0 +1,573 @@
+/* PRISSIDE - Videreudvikling af den oprindelige hjemmeside */
+
+/* Fælles farver og mål til prissiden */
+body[data-page="prices"] {
+  --price-accent: #4e5b99;
+  --price-surface: #f6f4f1;
+  --price-ink: #1e1e1e;
+  --price-header-height: 89px;
+}
+
+body[data-page="prices"] .hero-pic {
+  height: 170px;
+  margin-top: var(--price-header-height);
+}
+
+body[data-page="prices"] .hero-text-box {
+  align-items: center;
+}
+
+body[data-page="prices"] .hero-text-box h1 {
+  font-size: 46px;
+  line-height: 1.15;
+}
+
+/* Layout med kategorimenu og priser */
+.prices-layout {
+  width: min(1152px, 80%);
+  margin: 38px auto 48px;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Kategorimenu som følger med ved scroll */
+.prices-sidebar {
+  position: sticky;
+  top: calc(var(--price-header-height) + 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.prices-sidebar a {
+  display: block;
+  min-height: 47px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--price-surface);
+  color: var(--price-ink);
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.prices-sidebar a:is(:hover,.active) {
+  background: #e6e8f4;
+  color: var(--price-accent);
+}
+
+.prices-sidebar a.active {
+  font-weight: 700;
+}
+
+.prices-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+body[data-page="prices"] :is(.prices-section,.prices-content > .price-faq) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  background: #fff;
+  padding: 24px;
+  margin: 0;
+  border-radius: 12px;
+  scroll-margin-top: calc(var(--price-header-height) + 22px);
+  text-align: left;
+}
+
+.ag-category-title {
+  font-family: 'Safira March Personal Use Only', Georgia,serif;
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.35;
+  color: var(--price-accent);
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d5d2ce;
+  margin: 0;
+}
+
+.ag-category-note {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #555;
+  letter-spacing: 0;
+}
+
+.ag-mobile-hint {
+  display: none;
+}
+
+.price-card-grid,.other-price-text-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Servicekort og udfoldning */
+.ag-service {
+  padding: 14px;
+  background: var(--price-surface);
+  border-radius: 10px;
+  min-width: 0;
+  scroll-margin-top: calc(var(--price-header-height) + 22px);
+}
+
+.ag-service-summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0,320px) minmax(0,1fr);
+  gap: 18px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ag-service-summary--no-image {
+  grid-template-columns: minmax(0,1fr);
+}
+
+.ag-service-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ag-service-summary::marker {
+  content: '';
+}
+
+.ag-service-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 190;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.ag-service-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ag-service-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--price-ink);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ag-service-price,.ag-tile-amount {
+  font-family: 'Anonymous Pro',monospace;
+  color: var(--price-accent);
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.ag-service-price {
+  font-size: 25px;
+}
+
+.ag-service-description {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #555;
+}
+
+.ag-disclosure {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--price-accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ag-disclosure-open,.ag-service[open] .ag-disclosure-closed {
+  display: none;
+}
+
+.ag-service[open] .ag-disclosure-open {
+  display: inline;
+}
+
+.ag-service-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #d5d2ce;
+}
+
+.ag-service-details p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* Prisbokse til tillæg, komponenter og strenge */
+.ag-price-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+}
+
+.ag-price-grid--two {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.ag-price-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  background: var(--price-surface);
+  padding: 14px;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.ag-price-grid--white .ag-price-tile {
+  background: #fff;
+}
+
+.ag-tile-label {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ag-tile-amount {
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+.ag-addons-heading {
+  font: 700 18px/1.35 'Red Hat Display',sans-serif;
+  color: var(--price-ink);
+  margin: 0;
+}
+
+/* Spørgsmål og svar */
+body[data-page="prices"] .faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+body[data-page="prices"] .faq-item {
+  border: 0;
+  border-radius: 10px;
+  background: var(--price-surface);
+}
+
+body[data-page="prices"] .faq-item summary {
+  min-height: 60px;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  gap: 10px;
+}
+
+body[data-page="prices"] .faq-item summary::after {
+  content: '+';
+  width: 22px;
+  height: 44px;
+  background: none;
+  color: var(--price-accent);
+  font-size: 24px;
+  border-radius: 0;
+  transform: none;
+}
+
+body[data-page="prices"] .faq-item[open] summary::after {
+  content: '−';
+  background: none;
+  transform: none;
+}
+
+body[data-page="prices"] .faq-answer {
+  border-top: 1px solid #d5d2ce;
+  margin: 0 14px;
+  padding: 14px 0;
+  font-size: 16px;
+  color: var(--price-ink);
+  line-height: 1.5;
+}
+
+body[data-page="prices"] :is(.prices-sidebar a,.ag-service-summary,.faq-item summary,.ham-menu,.off-screen-menu a,.ag-submenu-toggle):focus-visible {
+  outline: 3px solid var(--price-accent);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+/* RESPONSIV - Tablet og mindre skærme */
+@media (min-width:769px) and (max-width:1150px) {
+  .prices-layout {
+    width: 92%;
+    grid-template-columns: minmax(185px,220px) minmax(0,1fr);
+    gap: 20px;
+  }
+
+  .prices-sidebar {
+    padding: 16px;
+  }
+
+  .ag-service-summary {
+    grid-template-columns: minmax(0,40%) minmax(0,1fr);
+  }
+
+  .ag-service-summary--no-image {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .ag-price-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+/* RESPONSIV - Mobil */
+@media (max-width:768px) {
+  body[data-page="prices"] .hero-pic {
+    height: 134px;
+  }
+
+  body[data-page="prices"] .hero-text-box h1 {
+    font-size: 30px;
+  }
+
+  .prices-layout {
+    width: calc(100% - 32px);
+    margin: 16px auto 32px;
+    display: block;
+  }
+
+  .prices-sidebar {
+    display: none;
+  }
+
+  .prices-content {
+    gap: 18px;
+  }
+
+  body[data-page="prices"] :is(.prices-section,.prices-content > .price-faq) {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .ag-category-title {
+    font-size: 30px;
+    padding-bottom: 12px;
+  }
+
+  .ag-category-note {
+    font-size: 14px;
+  }
+
+  .ag-mobile-hint {
+    display: block;
+  }
+
+  .price-card-grid,.other-price-text-box {
+    gap: 12px;
+  }
+
+  .ag-service {
+    padding: 10px;
+  }
+
+  .ag-service-summary {
+    grid-template-columns: minmax(0,120px) minmax(0,1fr);
+    gap: 12px;
+  }
+
+  .ag-service-summary--no-image {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .ag-service-image {
+    aspect-ratio: 120 / 125;
+  }
+
+  .ag-service-info {
+    gap: 6px;
+  }
+
+  .ag-service-title {
+    font-size: 17px;
+  }
+
+  .ag-service-price {
+    font-size: 19px;
+  }
+
+  .ag-service-description {
+    font-size: 14px;
+  }
+
+  .ag-disclosure {
+    font-size: 14px;
+  }
+
+  .ag-service-details p {
+    font-size: 15px;
+  }
+
+  .ag-price-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .ag-price-tile {
+    padding: 10px;
+  }
+
+  .ag-tile-label {
+    font-size: 13px;
+  }
+
+  .ag-tile-amount {
+    font-size: 18px;
+  }
+
+  .ag-addons-heading {
+    font-size: 16px;
+  }
+
+  body[data-page="prices"] .faq-item summary {
+    font-size: 16px;
+  }
+
+  body[data-page="prices"] .faq-answer {
+    font-size: 15px;
+  }
+}
+
+@media (max-width:360px) {
+  .prices-layout {
+    width: calc(100% - 20px);
+  }
+
+  .ag-service-summary {
+    grid-template-columns: minmax(0,100px) minmax(0,1fr);
+    gap: 10px;
+  }
+
+  .ag-service-summary--no-image {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
+/* Mindre bevægelse, hvis brugeren har valgt det */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(body[data-page="prices"]) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ANIMATIONER - Genbrug af den oprindelige sides animationer */
+
+/* Billeder og animationer */
+.ag-service-image-wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prices-sidebar a {
+    transition: background-color .2s ease,color .2s ease,transform .2s ease;
+  }
+
+  .ag-service {
+    transition: transform .25s ease;
+  }
+
+  .ag-service-image {
+    transition: transform .25s ease;
+  }
+
+  @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+    body[data-page="prices"] :is(.ag-service,.faq-item) {
+      interpolate-size: allow-keywords;
+    }
+
+    body[data-page="prices"] :is(.ag-service,.faq-item)::details-content {
+      height: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: height 300ms cubic-bezier(.2,.8,.2,1), opacity 260ms ease, content-visibility 300ms allow-discrete;
+    }
+
+    body[data-page="prices"] :is(.ag-service,.faq-item)[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+
+  @supports not ((selector(details::details-content)) and (interpolate-size: allow-keywords)) {
+    body[data-page="prices"] .ag-service[open] .ag-service-details,
+    body[data-page="prices"] .faq-item[open] .faq-answer {
+      animation: ag-inline-reveal 260ms cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes ag-inline-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference) {
+  .prices-sidebar a:hover {
+    transform: translateX(4px);
+  }
+
+  .ag-service:not([open]):hover {
+    transform: translateY(-4px);
+  }
+
+  .ag-service:not([open]) .ag-service-summary:hover .ag-service-image {
+    transform: scale(1.04);
+  }
+}
+
+/* Mindre bevægelse, hvis brugeren har valgt det */
+@media (prefers-reduced-motion: reduce) {
+  .ag-service,.ag-service-image,.prices-sidebar a,.ag-mobile-categories {
+    transition: none !important;
+    animation: none !important;
+  }
+}
