@@ -7,6 +7,7 @@ Nicolai Jørgensen · Erhvervsakademi Aarhus · 2026
 Om projektet
 
 Videreudvikling af Aarhus Guitars' digitale kommunikation med fokus på videoproduktion, brugeroplevelse og formidling af faglighed.
+
 Hjemmeside
 - Den færdige hjemmeside
 - Oprindelig kildekode
