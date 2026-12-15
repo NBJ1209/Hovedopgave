@@ -9,7 +9,7 @@ Erhvervsakademi Aarhus · December 2026
 
 Projektet omhandler videreudvikling af Aarhus Guitars' digitale kommunikation med fokus på videoproduktion, brugeroplevelse og formidling af værkstedets faglighed. Der arbejdes desuden med en mere effektiv produktionsproces, som kan integreres i virksomhedens daglige drift.
 
-Dette repository samler projektets kildekode, digitale produkter og relevante procesdokumentation.
+Dette repository samler projektets kildekode, digitale produkter og relevante procesdokumentation som ikke er i rapporten.
 
 ## 1. Hjemmeside
 
@@ -30,7 +30,6 @@ Repositoriet indeholder de kodefiler, der er arbejdet med i forbindelse med eksa
 
 ## 2. Designproces og visuel identitet
 
-- Crazy 8 – dokumenteret i rapporten
 - [Low-fidelity wireframes](https://www.figma.com/design/o6R4ny3oyuOq5O9M8G2Cqx/Hovedopgave?node-id=0-1)
 - [High-fidelity prototype - Priser (Desktop)](https://www.figma.com/proto/o6R4ny3oyuOq5O9M8G2Cqx/Hovedopgave?node-id=6-656&viewport=556%2C223%2C0.05&t=ybpjIkMYO2XDfNxM-1&scaling=contain&content-scaling=fixed&starting-point-node-id=6%3A656&page-id=1%3A364)
 - [High-fidelity prototype - Priser (Mobil)](https://www.figma.com/proto/o6R4ny3oyuOq5O9M8G2Cqx/Hovedopgave?node-id=6-1038&viewport=556%2C223%2C0.05&t=7VGoYQZsqK6Ji5go-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=6%3A656&page-id=1%3A364)
