@@ -9,7 +9,7 @@ Erhvervsakademi Aarhus · December 2026
 
 Projektet omhandler videreudvikling af Aarhus Guitars' digitale kommunikation med fokus på videoproduktion, brugeroplevelse og formidling af værkstedets faglighed. Der arbejdes desuden med en mere effektiv produktionsproces, som kan integreres i virksomhedens daglige drift.
 
-Dette repository samler projektets kildekode, digitale produkter og relevante procesdokumentation som ikke er i rapporten.
+Dette repository samler projektets kildekode, digitale produkter og den procesdokumentation, der ikke fremgår af rapporten.
 
 ## 1. Hjemmeside
 
