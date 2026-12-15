@@ -33,7 +33,7 @@ Repositoriet indeholder de kodefiler, der er arbejdet med i forbindelse med eksa
 - Crazy 8 – dokumenteret i rapporten
 - [Low-fidelity wireframes](https://www.figma.com/design/o6R4ny3oyuOq5O9M8G2Cqx/Hovedopgave?node-id=0-1)
 - [High-fidelity prototyper](https://www.figma.com/design/o6R4ny3oyuOq5O9M8G2Cqx/Hovedopgave?node-id=1-364)
-- [Designmanual]([https://www.figma.com/design/o6R4ny3oyuOq5O9M8G2Cqx/Hovedopgave?node-id=72-2](https://www.figma.com/proto/o6R4ny3oyuOq5O9M8G2Cqx/Hovedopgave?node-id=72-3&viewport=447%2C80%2C0.21&t=S0rF4rBFQbYP0Bs8-1&scaling=min-zoom&content-scaling=fixed&page-id=72%3A2))
+- [Designmanual](https://www.figma.com/proto/o6R4ny3oyuOq5O9M8G2Cqx/Hovedopgave?node-id=72-3&viewport=447%2C80%2C0.21&t=S0rF4rBFQbYP0Bs8-1&scaling=min-zoom&content-scaling=fixed&page-id=72%3A2)
 
 ## 3. Content Creation
 
