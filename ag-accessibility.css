@@ -1,0 +1,138 @@
+/* Tilgængelighed på Om- og Priser-siden */
+
+.ag-sr-only,.ag-skip-link:not(:focus) {
+    position: absolute!important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.ag-skip-link:focus {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 1000;
+    padding: 12px 18px;
+    background: #fff;
+    color: #1e1e1e;
+    border-radius: 6px;
+    outline: 3px solid #4e5b99;
+}
+
+body:is([data-page="about"],[data-page="prices"]) #main-content {
+    scroll-margin-top: calc(var(--about-header-height,var(--price-header-height,89px)) + 12px);
+}
+
+body:is([data-page="about"],[data-page="prices"]) #main-content:focus {
+    outline: none;
+}
+
+/* Kontrast mellem footerens baggrund og tekst: 4,78:1 */
+
+body:is([data-page="about"],[data-page="prices"]) footer {
+    background-color: #5b68aa;
+}
+
+body:is([data-page="about"],[data-page="prices"]) .footer-hours-note {
+    opacity: 1;
+}
+
+/* Fokusmarkering på lyse og mørke baggrunde */
+
+body:is([data-page="about"],[data-page="prices"]) :is(a,button,input,textarea,summary,video):focus-visible {
+    outline: 2px solid #fff!important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #26346e;
+    border-radius: 4px;
+}
+
+body:is([data-page="about"],[data-page="prices"]) .contact-btn {
+    background-color: rgba(30,30,30,.78);
+    border-radius: 50%;
+}
+
+body:is([data-page="about"],[data-page="prices"]) .contact-btn:hover {
+    background-color: #3b3b3b;
+}
+
+body:is([data-page="about"],[data-page="prices"]) .contact-btn:focus-visible {
+    border-radius: 50%;
+}
+
+body:is([data-page="about"],[data-page="prices"]) .form-popup {
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 35px;
+}
+
+body:is([data-page="about"],[data-page="prices"]) .form-container {
+    background-color: #303030;
+}
+
+body:is([data-page="about"],[data-page="prices"]) .form-container :is(input:not(.honeypot),textarea) {
+    font-family: 'Red Hat Display',sans-serif;
+    letter-spacing: .2px;
+    font-size: 11pt;
+    width: 100%;
+    padding: 20px;
+    border: 1px solid #a8a8a8;
+    border-radius: 25px;
+    background: #fff;
+    color: #1e1e1e;
+}
+
+body:is([data-page="about"],[data-page="prices"]) .form-container input:not(.honeypot) {
+    height: 50px;
+}
+
+body:is([data-page="about"],[data-page="prices"]) .form-container :is(input,textarea)::placeholder {
+    color: #555;
+    opacity: 1;
+}
+
+body:is([data-page="about"],[data-page="prices"]) .form-container .cancel {
+    background: #a42525;
+    color: #fff;
+}
+
+body:is([data-page="about"],[data-page="prices"]) .form-container .btn:hover {
+    opacity: 1;
+    filter: brightness(.92);
+}
+
+@media (max-width:768px) {
+    body:is([data-page="about"],[data-page="prices"]) .ham-menu {
+        width: 44px;
+        height: 44px;
+    }
+    body:is([data-page="about"],[data-page="prices"]) .ham-menu span {
+        width: 20px;
+    }
+    body:is([data-page="about"],[data-page="prices"]) .ham-menu span:nth-child(1) {
+        top: calc(50% - 6px);
+    }
+    body:is([data-page="about"],[data-page="prices"]) .ham-menu span:nth-child(3) {
+        top: calc(50% + 6px);
+    }
+    body:is([data-page="about"],[data-page="prices"]) .ham-menu.active span:nth-child(1),body:is([data-page="about"],[data-page="prices"]) .ham-menu.active span:nth-child(3) {
+        top: 50%;
+    }
+    body:is([data-page="about"],[data-page="prices"]) .ag-mobile-categories a {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    body:is([data-page="about"],[data-page="prices"]) *,body:is([data-page="about"],[data-page="prices"]) *::before,body:is([data-page="about"],[data-page="prices"]) *::after {
+        scroll-behavior: auto!important;
+        animation-duration: .01ms!important;
+        transition-duration: .01ms!important;
+    }
+}
