@@ -48,3 +48,4 @@ Juleudgaven af logoanimationen kan ses i slutningen af gavekortannoncerne.
 ## 6. Projektstyring
 
 - [Trello-board](https://trello.com/b/Mchg1eZv/%F0%9F%8E%B8-aarhus-guitars-hovedopgave)
+- [Contentplan – november 2026 til januar 2027 (Excel)](https://efif-my.sharepoint.com/:x:/g/personal/eaa25nbj_students_eaaa_dk/cQrWIDRbpUZ-RbEj3ApJ-VxpEgUD1ZGXvta9JdSwZIss7aU6FA)
